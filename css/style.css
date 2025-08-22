@@ -1,0 +1,431 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  background: #fafafa;
+  color: #333;
+}
+
+
+.skip-to-content {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: #000;
+  color: #fff;
+  padding: 8px;
+  z-index: 100;
+}
+.skip-to-content:focus {
+  top: 0;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end; 
+  padding: 1rem 2rem;
+  background: #fff;
+  border-bottom: 3px solid #e0e0e0; 
+  position: relative; 
+}
+
+.logo {
+  position: absolute;
+  left: 5%;             
+  bottom: -30px;         
+  transform: translateX(-50%);
+  background: #fff;      
+  padding: 0 8px;        
+}
+
+.logo img {
+  height: 70px;
+  width: auto;
+  display: block;
+}
+
+.btn-primary {
+  background: #5a0fc8;
+  color: #fff;
+  border: none;
+  padding: 0.7rem 1.5rem;
+  font-size: 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.btn-primary:hover {
+  background: #430a99;
+}
+
+
+
+.nav a {
+  margin: 0 10px;
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+}
+
+.nav a:hover {
+  color: #4b0082;
+}
+
+
+
+/* Hero Section */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 20px;
+  padding: 2rem;
+  background:  linear-gradient(to right, #33267cff, #ababf0ff);
+}
+
+.hero-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #ffdb4d;
+}
+
+.hero-slider {
+  position: relative;
+  width: 100%;
+  height: 350px;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.hero-slider .slides {
+  display: flex;
+  width: 400%;
+  height: 100%;
+  animation: slideAnimation 16s infinite;
+}
+
+.hero-slider .slide {
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.hero-slider img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-slider:hover .slides {
+  animation-play-state: paused;
+}
+
+@keyframes slideAnimation {
+  0%,20%   { transform: translateX(0); }
+  25%,45%  { transform: translateX(-100%); }
+  50%,70%  { transform: translateX(-200%); }
+  75%,95%  { transform: translateX(-300%); }
+  100%     { transform: translateX(0); }
+}
+
+/* Hero Form */
+.hero-form {
+  background: #4b0082;
+  color: #fff;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.hero-form input,
+.hero-form button {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border: none;
+  border-radius: 5px;
+}
+
+.hero-form button {
+  background: #fff;
+  color: #4b0082;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  padding: 3rem 1rem;
+  background: #f8f8ff;
+  flex-wrap: wrap;
+}
+
+.stat {
+  position: relative;
+  background: #fffbe6;
+  padding: 2rem 1.5rem;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 1.2rem;
+  color: #4b0082;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  text-align: center;
+  min-width: 200px;
+  border: 3px solid #daa520; 
+  animation: glow 3s infinite alternate;
+  transition: transform 0.3s ease;
+}
+
+.stat:hover {
+  transform: scale(1.08);
+}
+
+/* Golden glow animation */
+@keyframes glow {
+  from {
+    box-shadow: 0 0 10px #daa520, 0 0 20px #ffd700 inset;
+  }
+  to {
+    box-shadow: 0 0 20px #ffd700, 0 0 30px #daa520 inset;
+  }
+}
+
+/* Decorative leaves */
+.stat::before,
+.stat::after {
+  content: "🌿";
+  position: absolute;
+  font-size: 2rem;
+  color: #daa520;
+  animation: sway 4s infinite ease-in-out;
+}
+
+.stat::before {
+  top: -15px;
+  left: -15px;
+}
+
+.stat::after {
+  bottom: -15px;
+  right: -15px;
+  transform: rotate(180deg);
+}
+
+/* Leaf sway animation */
+@keyframes sway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(10deg); }
+}
+
+
+/* Schools Logos */
+.schools {
+  padding: 2rem;
+  background: #fff;
+  text-align: center;
+  color: #4b0082;
+}
+
+.logos-slider {
+  overflow: hidden;
+  position: relative;
+  white-space: nowrap;
+}
+
+.logos-track {
+  display: inline-flex;
+  animation: scrollLogos 20s linear infinite;
+}
+
+.logos-track img {
+  height: 80px;
+  margin: 0 20px;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.logos-track img:hover {
+  transform: scale(1.2);
+  animation-play-state: paused;
+}
+
+@keyframes scrollLogos {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Choose the School */
+.choose-school {
+  padding: 3rem 1rem;
+  background: #f8f8ff;
+  text-align: center;
+  color: #4b0082;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background: #fff;
+  padding: 2rem 1.5rem 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease;
+  min-width: 250px;
+  text-align: center;
+  background-size: 80px 80px;
+  background-repeat: no-repeat;
+  background-position: top 20px center;
+  padding-top: 120px;
+}
+
+.card:hover { transform: translateY(-8px); }
+
+.card h3 { 
+  margin-bottom: 1rem; 
+  color: #f9f8faff; 
+  font-weight: 700;
+}
+
+/* Background images for each card */
+.card.preschool {
+  background-image: url("../images/fit6.jpeg");
+  background-repeat: no-repeat;
+  background-position: top;
+  background-size: cover;
+}
+
+.card.cbse {
+  background-image: url("../images/fit2.jpeg");
+  background-repeat: no-repeat;
+  background-position: top;
+  background-size: cover;
+}
+
+.card.heritage {
+  background-image: url("../images/fit3.jpeg");
+  background-repeat: no-repeat;
+  background-position: top;
+  background-size: cover;
+}
+
+.card.international {
+  background-image: url("../images/fit5.jpeg");
+  background-repeat: no-repeat;
+  background-position: top;
+  background-size: cover;
+}
+
+/* Mobile slider */
+@media (max-width: 768px) {
+  .cards {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 15px;
+    padding-bottom: 1rem;
+  }
+  .card {
+    flex: 0 0 80%;
+    scroll-snap-align: start;
+  }
+}
+
+
+/* Exhibition Section */
+.exhibition {
+  position: relative;
+   background: 
+    linear-gradient(to right, rgba(216, 175, 240, 1) 20%, rgba(255,255,255,0) 80%), 
+    url("../images/appointment.jpg");
+  background-repeat: no-repeat;
+  background-position: top;
+  background-size: cover;
+  padding: 5rem 1rem;
+  text-align: left;
+  color: #380350ff;
+  min-height: 50vh;  
+}
+
+.exhibition::before {
+  content: "";
+  position: absolute; top:0; left:0;
+  width: 100%; height: 100%;
+  
+}
+
+.exhibition-content {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+  z-index: 1;
+  font-size: 1.8rem;     
+  font-weight: 400;      
+  margin-bottom: 1rem;
+  text-align:left;
+  margin-left: 0; 
+}
+
+/* Why Visit */
+.why-visit {
+  padding: 3rem 1rem;
+  background: #33267cff;
+  text-align: center;
+}
+.why-visit h2 { margin-bottom: 0.8rem; color: #f2eff4ff; }
+
+.visit-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.visit-card {
+  background: #ababf0ff;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  min-width: 250px;
+  transition: transform 0.3s ease;
+}
+
+.visit-card:hover { transform: translateY(-6px); }
+
+.visit-card h3 { margin-bottom: 0.8rem; color: #4b0082; }
+
+/* Mobile slider */
+@media (max-width: 900px) {
+  .visit-cards {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 15px;
+    padding-bottom: 1rem;
+  }
+  .visit-card {
+    flex: 0 0 80%;
+    scroll-snap-align: start;
+  }
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding: 1rem;
+  background: #222;
+  color: #fff;
+}
